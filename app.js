@@ -20,7 +20,7 @@ $('q-size').textContent=usd(q.size,0);$('q-fee').textContent=usd(q.fee);$('q-liq
 $('q-loss').textContent=usd(q.a);$('q-max').textContent='+'+usd(q.net*10n);
 const g=$('go');g.className='btn '+side;
 if(!B.perps){g.textContent='Desk opens at launch';g.disabled=true}else if(!acct){g.textContent='Connect wallet';g.disabled=false}
-else{g.textContent=(side==='long'?'Long ':'Short ')+mk+' '+q.lev+'x';g.disabled=!q.ok||(room!==null&&q.net>room)}
+else{g.textContent=(side==='long'?'Long ':'Short ')+mk+' '+q.lev+'x';g.disabled=!q.ok||(room!==null&&q.net>room)}if(B.perps&&room===0n){g.textContent='Opens when the house vault is funded';g.disabled=true}
 if(!q.ok&&q.a>0n)say(q.fee>=q.a?'At this leverage the fee would take the whole margin. Lower the leverage.':'Margin must be between 1 and 500 USDC.','err');else if($('msg').className.includes('err'))say('')}
 function chart(){if(!HAS('cv'))return;const c=$('cv'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);if(series.length<2)return;
 const lo=Math.min(...series),hi=Math.max(...series),W=r.width,H=r.height,pd=22,y=v=>pd+(H-2*pd)*(1-(v-lo)/((hi-lo)||1)),X=i=>i*(W-70)/(series.length-1);
@@ -34,11 +34,11 @@ const q=quote();if(q.p&&q.size>0n&&q.liq>lo&&q.liq<hi){const yy=y(q.liq);x.strok
 async function candles(){try{const now=Date.now(),d=await hl({type:'candleSnapshot',req:{coin:mk,interval:'1m',startTime:now-3600e3,endTime:now}});series=d.map(c=>+c.c);chart()}catch(e){setTimeout(candles,2500)}}
 async function tick(){try{const all=await hl({type:'allMids'});for(const m of M){mids[m]=all[m];const el=$('m-'+m);if(el)el.textContent='$'+fp(+all[m])}
 $('px').textContent='$'+fp(+mids[mk]);if(HAS('tape')){const T=['BTC','ETH','HYPE','SOL','XRP','DOGE','SUI','AVAX','LINK','BNB','AAVE','TAO'].filter(c=>all[c]),h=T.map(c=>'<span><b>'+c+'</b>$'+fp(+all[c])+(M.includes(c)?'<i>1000x</i>':'')+'</span>').join('');const el=$('tape');if(!el.dataset.n){el.innerHTML=h+h;el.dataset.n=1}else{const sp=el.querySelectorAll('span');T.concat(T).forEach((c,i)=>{if(sp[i])sp[i].childNodes[1].nodeValue='$'+fp(+all[c])})}}if(series.length){series[series.length-1]=+mids[mk]}draw();chart();if(pos.length)rows()}catch(e){}}
-async function load(){if(!B.perps){for(const id of['s-vault','s-vol','s-fees','s-open','h-assets','h-price','h-res','h-room'])$(id).textContent='–';return}
+async function load(){if(!B.perps)return;
 try{const p=B.perps,[va,vol,fees,cnt,sp,res,rm]=await Promise.all(['0x51e596e0','0xc618a1e4','0xa2879e72','0xe7702d05','0x87269729','0xfe60d12c','0x3433523e'].map(s=>call(p,s)));
-room=BigInt(rm);$('s-vault').textContent=short(BigInt(va));$('s-vol').textContent=short(BigInt(vol));$('s-fees').textContent=usd(BigInt(fees));
-$('h-assets').textContent=usd(BigInt(va));$('h-price').textContent=(Number(BigInt(sp))/1e18).toFixed(4)+' USDC';$('h-res').textContent=usd(BigInt(res),0);$('h-room').textContent=usd(room,0)+' margin';
-const n=Number(BigInt(cnt));let open=0;const from=Math.max(0,n-40);const ps=await Promise.all(Array.from({length:n-from},(_,i)=>call(p,'0x99fbab88'+U(from+i))));for(const h of ps)if(words(h)[3]===1n)open++;$('s-open').textContent=open+(from>0?'+':'');
+room=BigInt(rm);const LIVE=BigInt(va)>0n;if(LIVE){$('s-vault').textContent=short(BigInt(va));$('l-vault').textContent='House vault';$('s-vol').textContent=short(BigInt(vol));$('l-vol').textContent='Volume traded';$('s-fees').textContent=usd(BigInt(fees));$('l-fees').textContent='Fees paid';$('l-open').textContent='Open positions'}
+$('h-assets').textContent=usd(BigInt(va));$('h-price').textContent=(Number(BigInt(sp))/1e18).toFixed(4)+' USDC';$('h-res').textContent=usd(BigInt(res),0);$('h-room').textContent=room>0n?usd(room,0)+' margin':'Opens with the first supply';
+const n=Number(BigInt(cnt));let open=0;const from=Math.max(0,n-40);const ps=await Promise.all(Array.from({length:n-from},(_,i)=>call(p,'0x99fbab88'+U(from+i))));for(const h of ps)if(words(h)[3]===1n)open++;if(LIVE)$('s-open').textContent=open+(from>0?'+':'');
 if(acct)mine();draw()}catch(e){setTimeout(load,4000)}}
 const dec8=w=>{let h=w.toString(16).padStart(64,'0').slice(0,16),s='';for(let i=0;i<16;i+=2){const c=parseInt(h.slice(i,i+2),16);if(c)s+=String.fromCharCode(c)}return s};
 async function mine(){const p=B.perps,ids=words(await call(p,'0x7df3a07f'+pad(acct))).slice(2);
