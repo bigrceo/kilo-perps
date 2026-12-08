@@ -1,0 +1,10 @@
+{
+  "name": "kilo-ely",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*"], "html_handling": "auto-trailing-slash" },
+  "durable_objects": { "bindings": [{ "name": "KEEPER", "class_name": "Keeper" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Keeper"] }],
+  "vars": { "RPC": "https://rpc.elysium.kinetiq.xyz", "CHAIN_ID": "99901", "PERPS": "" }
+  // secrets: ORACLE_KEY (signs prices, also pays gas for liquidations)
+}

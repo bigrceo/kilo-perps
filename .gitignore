@@ -1,0 +1,12 @@
+node_modules
+.wrangler
+.env*
+.secrets
+.dev.vars
+contracts/out
+contracts/cache
+contracts/broadcast
+contracts/lib
+brand/*raw*
+brand/v1
+video/v1
