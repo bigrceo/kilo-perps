@@ -6,7 +6,7 @@ window.BRAND={
   accent:'#FF4B2B',
   x:'',
   github:'https://github.com/bigrceo/kilo-perps',
-  perps:'', /* KiloPerps address, set by scripts/set-perps.sh */
+  perps:'0x1A9c47c5024Ecb03CBA5b233Cd47cE88c35ab787', /* KiloPerps address, set by scripts/set-perps.sh */
   ca:'',    /* token, set by scripts/set-ca.sh */
   usdc:'0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65',
   rpc:'https://rpc.elysium.kinetiq.xyz',
