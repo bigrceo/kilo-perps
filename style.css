@@ -135,3 +135,13 @@ body::before{left:max(12px,calc(50% - 628px))}body::after{right:max(12px,calc(50
 @keyframes tape{to{transform:translateX(-50%)}}
 .hero::before{background:radial-gradient(ellipse 62% 46% at 50% 46%,rgba(5,1,1,.72),rgba(5,1,1,.28) 70%,rgba(5,1,1,.5)),linear-gradient(180deg,rgba(5,1,1,.75),transparent 24%,transparent 58%,var(--bg))!important}
 .hero h1{text-shadow:0 2px 40px rgba(5,1,1,.6)}.hero h1 em{color:#FF5A3A}
+
+/* ---- check it yourself ---- */
+#proof-box{margin-top:30px;text-align:left}
+.pf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.pf-head b{display:block;font-size:24px;font-weight:500;letter-spacing:-.03em}.pf-ok{display:inline-block;margin-top:6px;font-size:14px;color:var(--signal)}
+.pf-head code{font:inherit;font-size:14px;color:var(--muted);word-break:break-all}
+.pf-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:22px 0 8px}.pf-meta dt{font-size:13px;color:var(--dim)}.pf-meta dd{margin:6px 0 0;font-size:15px}.pf-meta a{color:var(--ink);border-bottom:1px solid var(--line)}.pf-meta a:hover{color:var(--signal)}
+table.pf td{vertical-align:top}table.pf code{font:inherit;color:var(--ink)}table.pf td span{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.pf-copy{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:12px;padding:6px 10px;cursor:pointer}.pf-copy:hover{color:var(--signal);border-color:var(--signal)}
+@media(max-width:800px){.pf-meta{grid-template-columns:1fr 1fr}table.pf th:last-child,table.pf td:last-child{display:none}}

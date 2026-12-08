@@ -4,10 +4,10 @@
 <meta property="og:title" content="1000x perps, against the house."><meta property="og:description" content="Long or short HYPE, BTC, ETH and SOL at the Hyperliquid price. Up to 10x your margin back. Live on Elysium."><meta property="og:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://kilo-ely.qubit-web.workers.dev/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=15"><script src="/brand.js?v=15"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=16"><script src="/brand.js?v=16"></script></head><body>
 <header data-nav></header>
 <div class="wrap" style="padding-top:130px"><span class="label">Docs</span><h1 style="font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;font-weight:500;margin:14px 0 0">How KILO works, exactly.</h1>
-<div class="docs"><aside><a href="#overview">Overview</a><a href="#limits">Limits</a><a href="#fees">Fees</a><a href="#oracle">Price and oracle</a><a href="#liq">Liquidation</a><a href="#vault">House vault</a><a href="#contracts">Contracts</a><a href="#risks">Risks</a></aside>
+<div class="docs"><aside><a href="#overview">Overview</a><a href="#contracts">Check it yourself</a><a href="#limits">Limits</a><a href="#fees">Fees</a><a href="#oracle">Price and oracle</a><a href="#liq">Liquidation</a><a href="#vault">House vault</a><a href="#contracts">Contracts</a><a href="#risks">Risks</a></aside>
 <article>
 <h2 id="overview">Overview</h2><p>KILO is a perpetuals desk on Elysium (chain 99901). Traders post USDC margin and go long or short BTC, ETH, HYPE or SOL with 1x to 1000x leverage. One USDC vault is the counterparty to every position. There is no order book and no funding rate.</p>
 <h2 id="limits">Limits</h2>
@@ -16,9 +16,10 @@
 <h2 id="oracle">Price and oracle</h2><p>The price is the Hyperliquid mid, read from the public Hyperliquid API and signed by the oracle key together with the chain id, the contract address, the market and a timestamp. The contract verifies the signature and rejects any price older than six seconds. The oracle key is controlled by the team: you are trusting it to sign the real Hyperliquid price.</p>
 <h2 id="liq">Liquidation</h2><p>A position is liquidated when its loss reaches its margin minus the closing fee. At 1000x that is a move of about 0.06% against you. Anyone can call <code>liquidate</code> with a fresh signed price; a keeper does it every two seconds. Nothing beyond the margin is taken.</p>
 <h2 id="vault">House vault</h2><p>Supplying USDC mints kUSD shares. The share price rises with trader losses and fees and falls with trader wins. Withdrawals are requested, then redeemed after one hour, and a redemption is refused if it would leave open positions uncovered.</p>
-<h2 id="contracts">Contracts</h2><p>KiloPerps: <code id="d-perps">not deployed yet</code><br>USDC: <code>0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</code><br>Source and tests: <a data-gh style="color:var(--signal)">GitHub</a></p>
+<h2 id="owner">What the owner can do</h2><ul><li>List or unlist a market.</li><li>Change the oracle key and the fee address.</li><li>Change limits within bounds written in the contract: leverage at most 1000x, fee at most 0.09%, profit cap between 1x and 50x, exposure at most 50% of the vault, price validity at most 30 seconds.</li></ul><p>No function lets the owner move a trader's margin or a supplier's USDC. Open positions keep the margin and profit cap they opened with.</p>
+<h2 id="contracts">Check it yourself</h2><p>Every number below is read from the contract on Elysium while you look at this page. Click any address to open it on the explorer, or copy the command and run it yourself.</p><div id="proof-box"></div>
 <h2 id="risks">Risks</h2><ul><li>High leverage: positions at 500x and above can be liquidated within seconds.</li><li>Oracle: prices are signed by one key held by the team.</li><li>Contract: the code is public and tested, and it has not been audited.</li><li>Vault: suppliers can lose money when traders win.</li></ul>
 </article></div></div>
 <script>document.addEventListener("DOMContentLoaded",()=>{const b=window.BRAND;if(b.perps)document.getElementById("d-perps").textContent=b.perps;document.querySelectorAll("[data-gh]").forEach(a=>a.href=b.github)})</script>
 <footer data-site></footer>
-<script src="/app.js?v=15"></script><script src="/motion.js?v=15"></script></body></html>
+<script src="/app.js?v=16"></script><script src="/proof.js?v=1"></script><script src="/motion.js?v=16"></script></body></html>
