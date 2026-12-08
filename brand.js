@@ -5,7 +5,7 @@ window.BRAND={
   tagline:'Up to 1000x perps on Hyperliquid prices, against one house vault on Elysium.',
   accent:'#FF4B2B',
   x:'',
-  github:'',
+  github:'https://github.com/bigrceo/kilo-perps',
   perps:'', /* KiloPerps address, set by scripts/set-perps.sh */
   ca:'',    /* token, set by scripts/set-ca.sh */
   usdc:'0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65',
