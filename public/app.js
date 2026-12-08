@@ -20,7 +20,7 @@ $('q-size').textContent=usd(q.size,0);$('q-fee').textContent=usd(q.fee);$('q-liq
 $('q-loss').textContent=usd(q.a);$('q-max').textContent='+'+usd(q.net*10n);
 const g=$('go');g.className='btn '+side;
 if(!B.perps){g.textContent='Desk opens at launch';g.disabled=true}else if(!acct){g.textContent='Connect wallet';g.disabled=false}
-else{g.textContent=(side==='long'?'Long ':'Short ')+mk+' '+q.lev+'x';g.disabled=!q.ok||(room!==null&&q.net>room)}if(B.perps&&room===0n){g.textContent='Opens when the house vault is funded';g.disabled=true}
+else{g.textContent=(side==='long'?'Long ':'Short ')+mk+' '+q.lev+'x';g.disabled=!q.ok||(room!==null&&room>0n&&q.net>room)}
 if(!q.ok&&q.a>0n)say(q.fee>=q.a?'At this leverage the fee would take the whole margin. Lower the leverage.':'Margin must be between 1 and 500 USDC.','err');else if($('msg').className.includes('err'))say('')}
 function chart(){if(!HAS('cv'))return;const c=$('cv'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);if(series.length<2)return;
 const lo=Math.min(...series),hi=Math.max(...series),W=r.width,H=r.height,pd=22,y=v=>pd+(H-2*pd)*(1-(v-lo)/((hi-lo)||1)),X=i=>i*(W-70)/(series.length-1);
@@ -37,7 +37,7 @@ $('px').textContent='$'+fp(+mids[mk]);if(HAS('tape')){const T=['BTC','ETH','HYPE
 async function load(){if(!B.perps)return;
 try{const p=B.perps,[va,vol,fees,cnt,sp,res,rm]=await Promise.all(['0x51e596e0','0xc618a1e4','0xa2879e72','0xe7702d05','0x87269729','0xfe60d12c','0x3433523e'].map(s=>call(p,s)));
 room=BigInt(rm);const LIVE=BigInt(va)>0n;if(LIVE){$('s-vault').textContent=short(BigInt(va));$('l-vault').textContent='House vault';$('s-vol').textContent=short(BigInt(vol));$('l-vol').textContent='Volume traded';$('s-fees').textContent=usd(BigInt(fees));$('l-fees').textContent='Fees paid';$('l-open').textContent='Open positions'}
-$('h-assets').textContent=usd(BigInt(va));$('h-price').textContent=(Number(BigInt(sp))/1e18).toFixed(4)+' USDC';$('h-res').textContent=usd(BigInt(res),0);$('h-room').textContent=room>0n?usd(room,0)+' margin':'Opens with the first supply';
+$('h-assets').textContent=BigInt(va)>0n?usd(BigInt(va)):'Filled by creator fees';$('h-price').textContent=(Number(BigInt(sp))/1e18).toFixed(4)+' USDC';$('h-res').textContent=BigInt(res)>0n?usd(BigInt(res),0):'No open positions';$('h-room').textContent=room>0n?usd(room,0)+' margin':'Filled by creator fees';
 const n=Number(BigInt(cnt));let open=0;const from=Math.max(0,n-40);const ps=await Promise.all(Array.from({length:n-from},(_,i)=>call(p,'0x99fbab88'+U(from+i))));for(const h of ps)if(words(h)[3]===1n)open++;if(LIVE)$('s-open').textContent=open+(from>0?'+':'');
 if(acct)mine();draw()}catch(e){setTimeout(load,4000)}}
 const dec8=w=>{let h=w.toString(16).padStart(64,'0').slice(0,16),s='';for(let i=0;i<16;i+=2){const c=parseInt(h.slice(i,i+2),16);if(c)s+=String.fromCharCode(c)}return s};
@@ -58,7 +58,7 @@ async function connect(){if(!window.ethereum){say('No wallet found. Open this pa
 acct=(await window.ethereum.request({method:'eth_requestAccounts'}))[0];const hex='0x'+B.chainId.toString(16);
 try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:hex}]})}catch(e){await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:hex,chainName:'Elysium',nativeCurrency:{name:'HYPE',symbol:'HYPE',decimals:18},rpcUrls:[B.rpc]}]})}
 $('bal').textContent='Balance '+usd(BigInt(await call(B.usdc,'0x70a08231'+pad(acct))));draw();mine()}
-async function open(){const q=quote();try{$('go').disabled=true;await approve(q.a,'msg');say('Getting a signed price…');const p=await signed(mk);say('Confirm in your wallet. The price is valid for six seconds.');
+async function open(){const q=quote();if(room===0n){say('Trading opens the moment the first creator fees land in the house vault. Follow @kiloperps to be first in.','');return}try{$('go').disabled=true;await approve(q.a,'msg');say('Getting a signed price…');const p=await signed(mk);say('Confirm in your wallet. The price is valid for six seconds.');
 const h=await send({to:B.perps,data:'0x99054dce'+m8(mk)+U(side==='long'?1:0)+U(q.a)+U(q.lev)+U(p.price)+U(p.ts)+U(224)+sigData(p.sig)});
 if(!await wait(h))throw new Error('Order reverted. The price probably expired, try again.');say('Position open.','ok');load()}catch(e){say((e.message||'Cancelled').slice(0,140),'err')}finally{draw()}}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-mk],[data-side],[data-close]');if(!t)return;
