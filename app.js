@@ -1,4 +1,4 @@
-(()=>{const B=window.BRAND,$=id=>document.getElementById(id),M=['BTC','ETH','HYPE','SOL'];
+(()=>{const B=window.BRAND,NIL=document.createElement('div'),$=id=>document.getElementById(id)||NIL,HAS=id=>!!document.getElementById(id),M=['BTC','ETH','HYPE','SOL'];
 const pad=h=>h.replace(/^0x/,'').padStart(64,'0'),U=n=>pad(BigInt(n).toString(16));
 const usd=(v,d=2)=>'$'+(Number(v)/1e6).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const short=v=>{const n=Number(v)/1e6;return '$'+(n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(0))};
@@ -10,7 +10,7 @@ const hl=body=>fetch('https://api.hyperliquid.xyz/info',{method:'POST',headers:{
 let mk='BTC',side='long',mids={},series=[],acct=null,pos=[],room=null;
 const FEE=4n;
 $('mk').innerHTML=M.map(m=>`<button type="button" data-mk="${m}" aria-pressed="${m===mk}"><b>${m}</b><span id="m-${m}">–</span></button>`).join('');
-function quote(){const lev=BigInt($('lev').value),v=parseFloat($('amt').value||'0'),a=isFinite(v)&&v>0?BigInt(Math.round(v*1e6)):0n;
+function quote(){const lev=BigInt($('lev').value||'1'),v=parseFloat($('amt').value||'0'),a=isFinite(v)&&v>0?BigInt(Math.round(v*1e6)):0n;
 const fee=a*lev*FEE/10000n,net=a>fee?a-fee:0n,size=net*lev,cfee=size*FEE/10000n,buf=net>cfee?net-cfee:0n;const p=+mids[mk]||0;
 const move=size>0n?p*Number(buf)/Number(size):0,liq=side==='long'?p-move:p+move;return{lev,a,fee,net,size,liq,p,ok:a>=1000000n&&a<=500000000n&&fee<a}}
 function draw(){const q=quote();$('lv').textContent=q.lev;$('lev').style.setProperty('--f',(Number(q.lev)/10)+'%');
@@ -22,7 +22,7 @@ const g=$('go');g.className='btn '+side;
 if(!B.perps){g.textContent='Desk opens at launch';g.disabled=true}else if(!acct){g.textContent='Connect wallet';g.disabled=false}
 else{g.textContent=(side==='long'?'Long ':'Short ')+mk+' '+q.lev+'x';g.disabled=!q.ok||(room!==null&&q.net>room)}
 if(!q.ok&&q.a>0n)say(q.fee>=q.a?'At this leverage the fee would take the whole margin. Lower the leverage.':'Margin must be between 1 and 500 USDC.','err');else if($('msg').className.includes('err'))say('')}
-function chart(){const c=$('cv'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);if(series.length<2)return;
+function chart(){if(!HAS('cv'))return;const c=$('cv'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);if(series.length<2)return;
 const lo=Math.min(...series),hi=Math.max(...series),W=r.width,H=r.height,pd=22,y=v=>pd+(H-2*pd)*(1-(v-lo)/((hi-lo)||1)),X=i=>i*(W-70)/(series.length-1);
 const s=getComputedStyle(document.documentElement).getPropertyValue('--signal').trim()||'#FF4B2B';
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,75,43,.32)');g.addColorStop(1,'rgba(255,75,43,0)');
@@ -70,5 +70,5 @@ $('sup-go').addEventListener('click',()=>vault(async()=>{const a=BigInt(Math.rou
 $('exit-go').addEventListener('click',()=>vault(async()=>{const sh=BigInt(await call(B.perps,'0x70a08231'+pad(acct)));if(sh===0n)throw new Error('You hold no kUSD');if(!await wait(await send({to:B.perps,data:'0x721c6513'+U(sh)})))throw new Error('Request reverted');say('Exit requested. Redeem in one hour.','ok','h-msg')}));
 $('red-go').addEventListener('click',()=>vault(async()=>{if(!await wait(await send({to:B.perps,data:'0xbe040fb0'})))throw new Error('Redeem reverted');say('Redeemed.','ok','h-msg')}));
 addEventListener('scroll',()=>$('top').classList.toggle('s',scrollY>30),{passive:true});addEventListener('resize',chart);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.blurin').forEach(el=>io.observe(el));
-draw();candles();tick();load();setInterval(tick,1500);setInterval(candles,60000);setInterval(()=>B.perps&&load(),20000);(function loop(){chart();setTimeout(()=>requestAnimationFrame(loop),120)})()})();
+(()=>{const sel='.blurin',show=()=>{for(const e of document.querySelectorAll(sel+':not(.in)')){const r=e.getBoundingClientRect();if(r.top<innerHeight*.94&&r.bottom>0)e.classList.add('in')}};addEventListener('scroll',show,{passive:true});addEventListener('resize',show);addEventListener('load',show);let n=0;const t=setInterval(()=>{show();if(++n>20)clearInterval(t)},150);show()})();document.querySelectorAll('[data-tabs]').forEach(g=>{const bs=[...g.querySelectorAll('[data-tab]')],ps=[...g.querySelectorAll('[data-pane]')];let i=0,auto=setInterval(()=>show((i+1)%bs.length),5200);const show=n=>{i=n;bs.forEach((b,k)=>b.setAttribute('aria-selected',k===n));ps.forEach((p,k)=>p.classList.toggle('on',k===n))};bs.forEach((b,k)=>b.addEventListener('click',()=>{clearInterval(auto);show(k)}));show(0)});document.querySelectorAll('[data-count]').forEach(el=>{const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const to=+el.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-US')+(el.dataset.suf||'');if(p<1)requestAnimationFrame(f)})(t0)});o.observe(el)});
+draw();if(HAS('cv'))candles();tick();load();setInterval(tick,1500);if(HAS('cv'))setInterval(candles,60000);setInterval(()=>B.perps&&load(),20000);(function loop(){chart();setTimeout(()=>requestAnimationFrame(loop),120)})()})();

@@ -1,19 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BRAND · 1000x perps on Elysium</title>
+<title>BRAND · 1000x perps against the house</title>
 <meta name="description" content="Trade BTC, ETH, HYPE and SOL with up to 1000x leverage at Hyperliquid prices. One USDC house vault takes the other side. Your loss stops at your margin.">
-<meta property="og:title" content="One hand moves a mountain."><meta property="og:description" content="Up to 1000x perps at Hyperliquid prices, against one house vault on Elysium."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
+<meta property="og:title" content="1000x perps, against the house."><meta property="og:description" content="Long or short HYPE, BTC, ETH and SOL at the Hyperliquid price. Up to 10x your margin back. Live on Elysium."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"><script src="/brand.js"></script></head><body>
-<header class="top" id="top"><div class="top-in"><a class="brand" href="/" aria-label="Home"></a>
-<nav aria-label="Main"><a href="#trade">Trade</a><a href="#how">How it works</a><a href="#house">House vault</a><a href="#faq">Questions</a></nav><span data-social></span><a class="btn sm" href="#trade">Open the desk</a></div></header>
+<link rel="stylesheet" href="/style.css?v=4"><script src="/brand.js?v=4"></script></head><body>
+<header data-nav></header>
 <div class="hero">
-  <video src="/open.mp4" poster="/banner.jpg" autoplay muted loop playsinline preload="metadata"></video>
-  <div class="arc" aria-hidden="true"></div><div class="beam" aria-hidden="true"></div>
-  <span class="kick blurin">1000x perps · Hyperliquid prices · Elysium</span>
-  <h1 class="blurin d1">One hand moves <em>a mountain.</em></h1>
-  <p class="sub blurin d2">Put down 10 USDC, move 10,000. Long or short BTC, ETH, HYPE and SOL at the Hyperliquid price. You can never lose more than your margin.</p>
-  <div class="ctas blurin d3"><a class="btn" href="#trade">Open the desk →</a><a class="btn ghost" href="#house">Be the house</a></div>
+  <video src="/loop.mp4" poster="/img/gap.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <span class="kick blurin">One hand moves a mountain</span>
+  <h1 class="blurin d1">1000x perps, <em>against the house.</em></h1>
+  <p class="sub blurin d2">Long or short HYPE, BTC, ETH and SOL at the Hyperliquid price. Up to 10x your margin back from the house vault. Your loss stops at your margin.</p>
+  <div class="ctas blurin d3"><a class="btn" href="/trade">Trade 1000x →</a><a class="btn ghost" href="/vault">Be the house</a></div>
 </div>
 <div class="wrap">
 <div class="stats num blurin">
@@ -23,58 +21,33 @@
   <div><b id="s-fees"><i class="skel"></i></b><span>Fees paid</span></div>
   <div><b id="s-open"><i class="skel"></i></b><span>Open positions</span></div>
 </div>
-<section id="trade">
-  <div class="shead blurin"><div><span class="label">The desk</span><h2>Pick a side. Pick your weight.</h2></div><p class="lead">The price on screen is the Hyperliquid mid. It is signed and checked by the contract when your order lands.</p></div>
-  <div class="desk blurin">
-    <div class="chart">
-      <div class="mk num" id="mk" role="group" aria-label="Market"></div>
-      <div class="px num"><b id="px"><i class="skel" style="min-width:180px"></i></b><span id="px-src">Hyperliquid mid</span></div>
-      <canvas id="cv" aria-label="Price, last 60 minutes"></canvas>
-    </div>
-    <div class="tick">
-      <div class="side2" role="group" aria-label="Direction"><button type="button" data-side="long" aria-pressed="true">Long</button><button type="button" data-side="short" aria-pressed="false">Short</button></div>
-      <div class="lev"><div><span>Leverage</span><b class="num"><span id="lv">500</span>x</b></div><input type="range" id="lev" min="1" max="1000" value="500" aria-label="Leverage"></div>
-      <label class="field"><input id="amt" class="num" inputmode="decimal" value="10" aria-label="Margin in USDC"><small id="bal">USDC margin</small></label>
-      <ul class="rows num">
-        <li><span>Position size</span><b id="q-size">–</b></li>
-        <li><span>Fee (0.04% of size)</span><b id="q-fee">–</b></li>
-        <li><span>Liquidation price</span><b id="q-liq">–</b></li>
-        <li><span>Max loss</span><b id="q-loss">–</b></li>
-        <li><span>Max profit (10x margin)</span><b id="q-max">–</b></li>
-      </ul>
-      <button class="btn long" id="go" style="width:100%">Connect wallet</button>
-      <p class="msg" id="msg" role="status"></p>
-    </div>
-  </div>
-  <div id="mine" hidden style="margin-top:44px"><span class="label">Your positions</span>
-  <table class="num" style="margin-top:12px"><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Liq.</th><th>PnL</th><th class="r"></th></tr></thead><tbody id="rows"></tbody></table></div>
-</section>
 <section><span class="label blurin" style="display:block;text-align:center">Why 1000x works here</span>
-<p class="state blurin">A lever does not make you stronger. It trades distance for force. <span>KILO trades margin for size: a 0.06% move in your favour doubles a 1000x position, the same move against you closes it, and that is the whole deal.</span></p></section>
-<section id="how">
-  <div class="shead blurin"><div><span class="label">How it works</span><h2>Four steps, one contract.</h2></div><p class="lead">No order book and no funding rate. A price, a vault and hard limits written in the contract.</p></div>
-  <div class="steps blurin">
-    <div><i>01</i><h3>Post margin</h3><p>From 1 to 500 USDC per position. That margin is the most you can lose.</p></div>
-    <div><i>02</i><h3>Get a signed price</h3><p>The Hyperliquid mid is signed and stays valid for six seconds. The contract rejects anything older.</p></div>
-    <div><i>03</i><h3>The house takes the other side</h3><p>Your profit is paid from the vault, up to 10x your margin. Your loss stays in the vault.</p></div>
-    <div><i>04</i><h3>Close or get closed</h3><p>Close any time at a fresh price. If the loss reaches your margin, anyone can liquidate the position.</p></div>
+<p class="state blurin">A lever does not make you stronger. It trades distance for force. <span>KILO trades margin for size: at 1000x a 0.06% move in your favour doubles the position, the same move against you closes it, and that is the whole deal.</span></p></section>
+<section data-tabs>
+  <div class="shead blurin"><div><span class="label">What KILO does</span><h2>Trade Hyperliquid prices at 1000x.</h2></div><p class="lead">Everything happens in one contract on Elysium, priced by Hyperliquid.</p></div>
+  <div class="tabs blurin" role="tablist"><button data-tab role="tab">Set the lever</button><button data-tab role="tab">Press</button><button data-tab role="tab">Lift</button><button data-tab role="tab">Walk away</button></div>
+  <div class="panes blurin">
+    <figure data-pane><img src="/img/tip.jpg" alt="" loading="lazy"><figcaption><b>Set the lever</b><span>Choose a market and your leverage, from 1x to 1000x. The desk shows your liquidation price before you sign.</span></figcaption></figure>
+    <figure data-pane><img src="/img/hand.jpg" alt="" loading="lazy"><figcaption><b>Press</b><span>Post 1 to 500 USDC of margin. The Hyperliquid mid is signed and checked on chain when your order lands.</span></figcaption></figure>
+    <figure data-pane><img src="/img/gap.jpg" alt="" loading="lazy"><figcaption><b>Lift</b><span>Profit is paid by the house vault, up to ten times your margin on a single position.</span></figcaption></figure>
+    <figure data-pane><img src="/img/steps.jpg" alt="" loading="lazy"><figcaption><b>Walk away</b><span>Close whenever you want at a fresh price. If the loss reaches your margin, the position is closed for you and nothing more is owed.</span></figcaption></figure>
   </div>
 </section>
-<section id="house">
-  <div class="shead blurin"><div><span class="label">House vault</span><h2>Be the mountain.</h2></div><p class="lead">Supply USDC and you are the counterparty: you keep trader losses and 70% of fees, and you pay trader wins.</p></div>
-  <div class="split blurin">
-    <dl class="kv num">
-      <div><dt>USDC in the vault</dt><dd id="h-assets"><i class="skel"></i></dd></div>
-      <div><dt>Share price</dt><dd id="h-price"><i class="skel"></i></dd></div>
-      <div><dt>Reserved for open positions</dt><dd id="h-res"><i class="skel"></i></dd></div>
-      <div><dt>Room for a new position</dt><dd id="h-room"><i class="skel"></i></dd></div>
-      <div><dt>Your shares</dt><dd id="h-mine">–</dd></div>
-    </dl>
-    <div>
-      <p style="color:var(--muted);margin:0 0 6px">The sum of every open position's profit cap can never pass 30% of the vault, so the vault can pay all of them at once. Withdrawals take one hour, so nobody can leave just before a trade wins.</p>
-      <label class="field"><input id="sup" class="num" inputmode="decimal" placeholder="0" aria-label="USDC to supply"><small>USDC</small></label>
-      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="sup-go">Supply</button><button class="btn ghost" id="exit-go">Request exit</button><button class="btn ghost" id="red-go" hidden>Redeem</button></div>
-      <p class="msg" id="h-msg" role="status"></p>
+<section>
+  <div class="shead blurin"><div><span class="label">Built in</span><h2>The house vault, with hard limits.</h2></div><p class="lead">Three rules decide every outcome. None of them can be changed for an open position.</p></div>
+  <div class="feat blurin">
+    <a href="/docs#limits"><div class="ph"><img src="/img/aerial.jpg" alt="" loading="lazy"></div><h3>Loss stops at your margin</h3><p>The contract cannot take more than the margin you posted on that position.</p></a>
+    <a href="/docs#oracle"><div class="ph"><img src="/img/banner.jpg" alt="" loading="lazy"></div><h3>Hyperliquid price, six seconds</h3><p>Each fill uses a signed Hyperliquid mid. A price older than six seconds is rejected.</p></a>
+    <a href="/vault"><div class="ph"><img src="/img/horizon.jpg" alt="" loading="lazy"></div><h3>The vault can always pay</h3><p>All profit caps together never pass 30% of the vault, so every open position is covered.</p></a>
+  </div>
+</section>
+<section>
+  <div class="rail">
+    <div class="stick blurin"><span class="label">How it works</span><h2>Open a position in three steps.</h2><p>Connect a wallet on Elysium with USDC. That is all you need.</p></div>
+    <div class="stack blurin">
+      <div><i>01</i><h3>Pick a side</h3><p>Long or short on BTC, ETH, HYPE or SOL. The chart and price come straight from Hyperliquid.</p></div>
+      <div><i>02</i><h3>Pick your weight</h3><p>Slide from 1x to 1000x. Size, fee, liquidation price, max loss and max profit update as you move.</p></div>
+      <div><i>03</i><h3>Sign once</h3><p>One transaction opens the position. Close it from the same screen, any time.</p></div>
     </div>
   </div>
 </section>
@@ -89,6 +62,7 @@
   </div>
   <p data-ca hidden>$<span data-brand="ticker">KILO</span> contract · <span id="caValue"></span></p>
 </section>
+<div class="cta blurin"><img src="/img/far.jpg" alt="" loading="lazy"><h2>Trade against the house.</h2><p>1000x on HYPE, BTC, ETH and SOL. Start with one dollar of margin.</p><div><a class="btn" href="/trade">Open the desk →</a></div></div>
 </div>
 <footer data-site></footer>
-<script src="/app.js"></script></body></html>
+<script src="/app.js?v=4"></script></body></html>

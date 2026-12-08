@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Trade</title>
+<meta name="description" content="Long or short BTC, ETH, HYPE and SOL with up to 1000x leverage at the Hyperliquid price.">
+<meta property="og:title" content="1000x perps, against the house."><meta property="og:description" content="Long or short HYPE, BTC, ETH and SOL at the Hyperliquid price. Up to 10x your margin back. Live on Elysium."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
+<link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=4"><script src="/brand.js?v=4"></script></head><body>
+<header data-nav></header>
+<div class="wrap" style="padding-top:120px">
+<section id="trade" style="padding-top:20px">
+  <div class="shead blurin"><div><span class="label">The desk</span><h2>Pick a side. Pick your weight.</h2></div><p class="lead">The price on screen is the Hyperliquid mid. It is signed and checked by the contract when your order lands.</p></div>
+  <div class="desk blurin">
+    <div class="chart">
+      <div class="mk num" id="mk" role="group" aria-label="Market"></div>
+      <div class="px num"><b id="px"><i class="skel" style="min-width:180px"></i></b><span id="px-src">Hyperliquid mid</span></div>
+      <canvas id="cv" aria-label="Price, last 60 minutes"></canvas>
+    </div>
+    <div class="tick">
+      <div class="side2" role="group" aria-label="Direction"><button type="button" data-side="long" aria-pressed="true">Long</button><button type="button" data-side="short" aria-pressed="false">Short</button></div>
+      <div class="lev"><div><span>Leverage</span><b class="num"><span id="lv">500</span>x</b></div><input type="range" id="lev" min="1" max="1000" value="500" aria-label="Leverage"></div>
+      <label class="field"><input id="amt" class="num" inputmode="decimal" value="10" aria-label="Margin in USDC"><small id="bal">USDC margin</small></label>
+      <ul class="rows num">
+        <li><span>Position size</span><b id="q-size">–</b></li>
+        <li><span>Fee (0.04% of size)</span><b id="q-fee">–</b></li>
+        <li><span>Liquidation price</span><b id="q-liq">–</b></li>
+        <li><span>Max loss</span><b id="q-loss">–</b></li>
+        <li><span>Max profit (10x margin)</span><b id="q-max">–</b></li>
+      </ul>
+      <button class="btn long" id="go" style="width:100%">Connect wallet</button>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+  <div id="mine" hidden style="margin-top:44px"><span class="label">Your positions</span>
+  <table class="num" style="margin-top:12px"><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Liq.</th><th>PnL</th><th class="r"></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<div class="stats num blurin">
+  <p>One vault takes the other side of every trade. These numbers are read from the contract.</p>
+  <div><b id="s-vault"><i class="skel"></i></b><span>House vault</span></div>
+  <div><b id="s-vol"><i class="skel"></i></b><span>Volume traded</span></div>
+  <div><b id="s-fees"><i class="skel"></i></b><span>Fees paid</span></div>
+  <div><b id="s-open"><i class="skel"></i></b><span>Open positions</span></div>
+</div>
+</div>
+<footer data-site></footer>
+<script src="/app.js?v=4"></script></body></html>
