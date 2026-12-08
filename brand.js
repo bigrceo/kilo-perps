@@ -10,10 +10,11 @@ window.BRAND={
   ca:'',    /* token, set by scripts/set-ca.sh */
   usdc:'0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65',
   rpc:'https://rpc.elysium.kinetiq.xyz',
-  chainId:99901
+  chainId:99901,
+  api:'https://kilo-ely.qubit-web.workers.dev'
 };
-/* Mark: a small weight balancing a huge one on the same line. */
-window.BRAND.logo='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor"><circle cx="25" cy="27" r="19"/><circle cx="52" cy="40.500" r="5.500"/><rect x="3" y="48" width="58" height="7" rx="3.500"/></g></svg>';
+/* Mark: an eclipse, a dark body with a crescent of light. */
+window.BRAND.logo='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="35" cy="32" r="25" fill="#FFE9D6"/><circle cx="29" cy="32" r="25" fill="currentColor"/></svg>';
 (()=>{const b=window.BRAND,d=document;
 const XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.5h2L6.5 3.2H4.3z"/></svg>';
 const GI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>';
