@@ -133,3 +133,5 @@ body::before{left:max(12px,calc(50% - 628px))}body::after{right:max(12px,calc(50
 #tape{display:inline-block;padding:16px 0;animation:tape 46s linear infinite}#tape:hover{animation-play-state:paused}
 #tape span{display:inline-block;margin-right:46px;color:var(--muted);font-size:14px}#tape b{color:#fff;font-weight:500;margin-right:10px}#tape i{font-style:normal;color:var(--signal);margin-left:10px;font-size:12px;letter-spacing:.06em}
 @keyframes tape{to{transform:translateX(-50%)}}
+.hero::before{background:radial-gradient(ellipse 62% 46% at 50% 46%,rgba(5,1,1,.72),rgba(5,1,1,.28) 70%,rgba(5,1,1,.5)),linear-gradient(180deg,rgba(5,1,1,.75),transparent 24%,transparent 58%,var(--bg))!important}
+.hero h1{text-shadow:0 2px 40px rgba(5,1,1,.6)}.hero h1 em{color:#FF5A3A}
