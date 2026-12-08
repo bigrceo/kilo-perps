@@ -51,7 +51,7 @@ const say=(t,c='',id='msg')=>{const m=$(id);m.textContent=t;m.className='msg '+c
 async function wait(h){for(let i=0;i<60;i++){const r=await rpc('eth_getTransactionReceipt',[h]);if(r)return r.status==='0x1';await new Promise(s=>setTimeout(s,900))}return false}
 const send=d=>window.ethereum.request({method:'eth_sendTransaction',params:[{from:acct,...d}]});
 const m8=m=>[...m].map(c=>c.charCodeAt(0).toString(16)).join('').padEnd(64,'0');
-const signed=async m=>{const r=await fetch('/api/price?m='+m).then(r=>r.json());if(!r.sig)throw new Error('Price service is not live yet');return r};
+const signed=async m=>{const r=await fetch((B.api||'')+'/api/price?m='+m).then(r=>r.json());if(!r.sig)throw new Error('Price service is not live yet');return r};
 const sigData=sig=>{const s=sig.slice(2);return U(s.length/2)+s.padEnd(Math.ceil(s.length/64)*64,'0')};
 async function approve(a,id){const al=BigInt(await call(B.usdc,'0xdd62ed3e'+pad(acct)+pad(B.perps)));if(al<a){say('Step 1 of 2: approve USDC in your wallet.','',id);const h=await send({to:B.usdc,data:'0x095ea7b3'+pad(B.perps)+U(a)});if(!await wait(h))throw new Error('Approval failed')}}
 async function connect(){if(!window.ethereum){say('No wallet found. Open this page in a wallet browser or install one.','err');return}
