@@ -173,3 +173,7 @@ table.pf td{vertical-align:top}table.pf code{font:inherit;color:var(--ink)}table
 .hero .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:26px 0 0;font-size:13px;color:rgba(255,255,255,.62)}
 .hero .trust a{color:rgba(255,255,255,.82);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}.hero .trust a:hover{color:#fff;border-color:var(--signal)}
 @media(max-width:420px){.hero h1{font-size:38px}}
+.navca{background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-size:14px;cursor:pointer;padding:0;letter-spacing:-.01em}
+.navca b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}.navca i{font-style:normal;color:var(--signal);margin-left:4px}.navca:hover b{color:var(--signal)}
+@media(max-width:960px){.navca{margin-left:auto;font-size:13px}.navca i{display:none}}
+@media(max-width:960px){.navca+[data-social]{margin-left:14px!important}}
