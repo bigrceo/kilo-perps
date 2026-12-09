@@ -170,3 +170,5 @@ table.pf td{vertical-align:top}table.pf code{font:inherit;color:var(--ink)}table
 .edge-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(5,1,1,.45) 30%,rgba(5,1,1,.45) 70%,var(--bg))}
 .edge .state{color:#fff}.edge .state span{color:rgba(255,255,255,.72)}
 @keyframes edgepan{to{transform:scale(1.18) translate(-2%,-2%)}}
+.hero .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:26px 0 0;font-size:13px;color:rgba(255,255,255,.62)}
+.hero .trust a{color:rgba(255,255,255,.82);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}.hero .trust a:hover{color:#fff;border-color:var(--signal)}
