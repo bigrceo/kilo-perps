@@ -2,7 +2,7 @@
 window.BRAND={
   name:'KILO',
   ticker:'KILO',
-  tagline:'The HLP of Elysium. Degens trade 1000x on Hyperliquid prices, the house keeps their losses and 70% of fees.',
+  tagline:'The HLP of Elysium. Degens trade 1000x on Hyperliquid prices, the house keeps their losses and 70% of fees; 30% buys back $KILO.',
   accent:'#FF4B2B',
   x:'https://x.com/kiloperps',
   github:'https://github.com/bigrceo/kilo-perps',
