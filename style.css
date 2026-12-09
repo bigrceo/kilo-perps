@@ -172,3 +172,4 @@ table.pf td{vertical-align:top}table.pf code{font:inherit;color:var(--ink)}table
 @keyframes edgepan{to{transform:scale(1.18) translate(-2%,-2%)}}
 .hero .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin:26px 0 0;font-size:13px;color:rgba(255,255,255,.62)}
 .hero .trust a{color:rgba(255,255,255,.82);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}.hero .trust a:hover{color:#fff;border-color:var(--signal)}
+@media(max-width:420px){.hero h1{font-size:38px}}
