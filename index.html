@@ -1,30 +1,30 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BRAND · 1000x perps against the house</title>
-<meta name="description" content="Trade BTC, ETH, HYPE and SOL with up to 1000x leverage at Hyperliquid prices. One USDC house vault takes the other side. Your loss stops at your margin.">
-<meta property="og:title" content="1000x perps, against the house."><meta property="og:description" content="Long or short HYPE, BTC, ETH and SOL at the Hyperliquid price. Up to 10x your margin back. Live on Elysium."><meta property="og:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://kilo-ely.qubit-web.workers.dev/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
+<title>BRAND · The HLP of Elysium</title>
+<meta name="description" content="The HLP of Elysium. Degens trade HYPE, BTC, ETH and SOL at 1000x on Hyperliquid prices; the house vault takes the other side and keeps their losses and 70% of fees.">
+<meta property="og:title" content="The HLP of Elysium."><meta property="og:description" content="Degens trade 1000x at the Hyperliquid price. The house keeps their losses and 70% of fees."><meta property="og:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://kilo-ely.qubit-web.workers.dev/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=19"><script src="/brand.js?v=19"></script></head><body>
 <header data-nav></header>
 <div class="hero">
   <video id="hv" src="/loop.mp4" autoplay muted loop playsinline preload="auto"></video>
-  <h1 class="blurin d1">1000x perps, <em>against the house.</em></h1>
-  <p class="sub blurin d2">Long or short HYPE, BTC, ETH and SOL at the Hyperliquid price. Up to 10x your margin back from the house vault. Your loss stops at your margin.</p>
-  <div class="ctas blurin d3"><a class="btn" href="/trade">Trade 1000x →</a><a class="btn ghost" href="/vault">Be the house</a></div>
+  <h1>The HLP <em>of Elysium.</em></h1>
+  <p class="sub blurin d2">Degens trade HYPE, BTC, ETH and SOL at 1000x on the Hyperliquid price. The house vault takes the other side and keeps their losses and 70% of fees.</p>
+  <div class="ctas blurin d3"><a class="btn" href="/vault">Be the house →</a><a class="btn ghost" href="/trade">Trade 1000x</a></div>
 </div>
 <div class="tape num" aria-label="Live Hyperliquid prices"><div id="tape"></div></div>
 <div class="wrap">
 <div class="stats num blurin">
-  <p>One contract on Elysium. The limits below are enforced on every trade.</p>
-  <div><b id="s-vault">1000x</b><span id="l-vault">Max leverage</span></div>
+  <p>One contract on Elysium. The house edge, enforced on every trade.</p>
+  <div><b id="s-vault">70%</b><span id="l-vault">Of fees to the house</span></div>
   <div><b id="s-vol">0.04%</b><span id="l-vol">Fee on size</span></div>
-  <div><b id="s-fees">10x</b><span id="l-fees">Max profit on margin</span></div>
-  <div><b id="s-open">6 s</b><span id="l-open">Signed price validity</span></div>
+  <div><b id="s-fees">1000x</b><span id="l-fees">Max leverage</span></div>
+  <div><b id="s-open">10x</b><span id="l-open">Max win, capped</span></div>
 </div>
-<section><span class="label blurin" style="display:block;text-align:center">Why 1000x works here</span>
-<p class="state blurin">A lever does not make you stronger. It trades distance for force. <span>KILO trades margin for size: at 1000x a 0.06% move in your favour doubles the position, the same move against you closes it, and that is the whole deal.</span></p></section>
+<section><span class="label blurin" style="display:block;text-align:center">Why the house wins</span>
+<p class="state blurin">At 1000x, a 0.06% move closes a position. <span>Most degens get closed. Their margin and 70% of every fee stay in the house vault, and a winner can never take more than 10x their margin.</span></p></section>
 <section data-tabs>
-  <div class="shead blurin"><div><span class="label">What KILO does</span><h2>Trade Hyperliquid prices at 1000x.</h2></div><p class="lead">Everything happens in one contract on Elysium, priced by Hyperliquid.</p></div>
+  <div class="shead blurin"><div><span class="label">What KILO does</span><h2>1000x perps on Hyperliquid prices.</h2></div><p class="lead">Everything happens in one contract on Elysium, priced by Hyperliquid.</p></div>
   <div class="tabs blurin" role="tablist"><button data-tab role="tab">Set the lever</button><button data-tab role="tab">Press</button><button data-tab role="tab">Lift</button><button data-tab role="tab">Walk away</button></div>
   <div class="panes blurin">
     <figure data-pane><img src="/img/tip.jpg" alt="" loading="lazy"><figcaption><b>Set the lever</b><span>Choose a market and your leverage, from 1x to 1000x. The desk shows your liquidation price before you sign.</span></figcaption></figure>
@@ -62,7 +62,7 @@
   </div>
   <p data-ca hidden>$<span data-brand="ticker">KILO</span> contract · <span id="caValue"></span></p>
 </section>
-<div class="cta blurin"><img src="/img/far.jpg" alt="" loading="lazy"><h2>Trade against the house.</h2><p>1000x on HYPE, BTC, ETH and SOL. Start with one dollar of margin.</p><div><a class="btn" href="/trade">Open the desk →</a></div></div>
+<div class="cta blurin"><img src="/img/far.jpg" alt="" loading="lazy"><h2>Be the house.</h2><p>Degens trade 1000x. The house keeps the losses and the fees.</p><div><a class="btn" href="/vault">Be the house →</a></div></div>
 </div>
 <footer data-site></footer>
 <script src="/app.js?v=19"></script><script src="/motion.js?v=19"></script><script>(()=>{const v=document.getElementById("hv");if(!v)return;const on=()=>v.classList.add("ready");if(v.readyState>=3)on();v.addEventListener("playing",on,{once:true});v.addEventListener("canplay",on,{once:true})})()</script></body></html>
