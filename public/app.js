@@ -23,15 +23,15 @@ if(!B.perps){g.textContent='Desk opens at launch';g.disabled=true}else if(!acct)
 else{g.textContent=(side==='long'?'Long ':'Short ')+mk+' '+q.lev+'x';g.disabled=!q.ok||(room!==null&&room>0n&&q.net>room)}
 if(!q.ok&&q.a>0n)say(q.fee>=q.a?'At this leverage the fee would take the whole margin. Lower the leverage.':'Margin must be between 1 and 500 USDC.','err');else if($('msg').className.includes('err'))say('')}
 function chart(){if(!HAS('cv'))return;const c=$('cv'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);if(series.length<2)return;
-const lo=Math.min(...series),hi=Math.max(...series),W=r.width,H=r.height,pd=22,y=v=>pd+(H-2*pd)*(1-(v-lo)/((hi-lo)||1)),X=i=>i*(W-70)/(series.length-1);
+const l0=Math.min(...series),h0=Math.max(...series),m=(h0-l0)*.18||1,lo=l0-m,hi=h0+m,W=r.width,H=r.height,pd=22,y=v=>pd+(H-2*pd)*(1-(v-lo)/((hi-lo)||1)),X=i=>i*(W-70)/(series.length-1);
 const s=getComputedStyle(document.documentElement).getPropertyValue('--signal').trim()||'#FF4B2B';
-const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,75,43,.32)');g.addColorStop(1,'rgba(255,75,43,0)');
+const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,75,43,.10)');g.addColorStop(1,'rgba(255,75,43,0)');
 x.beginPath();series.forEach((v,i)=>i?x.lineTo(X(i),y(v)):x.moveTo(X(i),y(v)));x.lineTo(X(series.length-1),H);x.lineTo(0,H);x.fillStyle=g;x.fill();
-x.beginPath();series.forEach((v,i)=>i?x.lineTo(X(i),y(v)):x.moveTo(X(i),y(v)));x.strokeStyle=s;x.lineWidth=2;x.stroke();
+x.beginPath();series.forEach((v,i)=>i?x.lineTo(X(i),y(v)):x.moveTo(X(i),y(v)));x.shadowColor='rgba(255,75,43,.6)';x.shadowBlur=14;x.strokeStyle=s;x.lineWidth=1.6;x.lineJoin='round';x.stroke();x.shadowBlur=0;
 const lx=X(series.length-1),ly=y(series[series.length-1]);x.setLineDash([3,5]);x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=1;x.beginPath();x.moveTo(0,ly);x.lineTo(W,ly);x.stroke();x.setLineDash([]);
-x.fillStyle='#fff';x.beginPath();x.arc(lx,ly,4,0,7);x.fill();x.fillStyle='rgba(255,75,43,.25)';x.beginPath();x.arc(lx,ly,10+3*Math.sin(Date.now()/300),0,7);x.fill();
+x.fillStyle='#fff';x.beginPath();x.arc(lx,ly,4,0,7);x.fill();x.fillStyle='rgba(255,75,43,.25)';x.beginPath();x.arc(lx,ly,7+2*Math.sin(Date.now()/400),0,7);x.fill();
 const q=quote();if(q.p&&q.size>0n&&q.liq>lo&&q.liq<hi){const yy=y(q.liq);x.strokeStyle='rgba(255,107,87,.8)';x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke();x.fillStyle='rgba(255,107,87,.9)';x.font='11px Inter';x.fillText('LIQ',W-30,yy-5)}}
-async function candles(){try{const now=Date.now(),d=await hl({type:'candleSnapshot',req:{coin:mk,interval:'1m',startTime:now-3600e3,endTime:now}});series=d.map(c=>+c.c);chart()}catch(e){setTimeout(candles,2500)}}
+async function candles(){try{const now=Date.now(),d=await hl({type:'candleSnapshot',req:{coin:mk,interval:'5m',startTime:now-6*3600e3,endTime:now}});series=d.map(c=>+c.c);chart()}catch(e){setTimeout(candles,2500)}}
 async function tick(){try{const all=await hl({type:'allMids'});for(const m of M){mids[m]=all[m];const el=$('m-'+m);if(el)el.textContent='$'+fp(+all[m])}
 $('px').textContent='$'+fp(+mids[mk]);if(HAS('tape')){const T=['BTC','ETH','HYPE','SOL','XRP','DOGE','SUI','AVAX','LINK','BNB','AAVE','TAO'].filter(c=>all[c]),h=T.map(c=>'<span><b>'+c+'</b>$'+fp(+all[c])+(M.includes(c)?'<i>1000x</i>':'')+'</span>').join('');const el=$('tape');if(!el.dataset.n){el.innerHTML=h+h;el.dataset.n=1}else{const sp=el.querySelectorAll('span');T.concat(T).forEach((c,i)=>{if(sp[i])sp[i].childNodes[1].nodeValue='$'+fp(+all[c])})}}if(series.length){series[series.length-1]=+mids[mk]}draw();chart();if(pos.length)rows()}catch(e){}}
 async function load(){if(!B.perps)return;
