@@ -7,7 +7,7 @@ window.BRAND={
   x:'https://x.com/kiloperps',
   github:'https://github.com/bigrceo/kilo-perps',
   perps:'0x1A9c47c5024Ecb03CBA5b233Cd47cE88c35ab787', /* KiloPerps address, set by scripts/set-perps.sh */
-  ca:'',    /* token, set by scripts/set-ca.sh */
+  ca:'0xa59980b879d421b32de7de5f879071b93a150f92',    /* token, set by scripts/set-ca.sh */
   usdc:'0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65',
   rpc:'https://rpc.elysium.kinetiq.xyz',
   chainId:99901,
