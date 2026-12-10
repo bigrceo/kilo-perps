@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAND · Integrate</title>
+<meta name="description" content="Limits, fees, oracle, liquidation and risks of KILO.">
+<meta property="og:title" content="The HLP of Elysium."><meta property="og:description" content="Degens trade 1000x at the Hyperliquid price. The house keeps their losses and 70% of fees."><meta property="og:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://kilo-ely.qubit-web.workers.dev/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
+<link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=29"><script src="/brand.js?v=29"></script></head><body>
+<header data-nav></header>
+<div class="wrap" style="padding-top:130px"><h1 style="font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;font-weight:500;margin:14px 0 0">Read the house from your own app.</h1>
+<div class="docs"><aside><a href="#what">What you can read</a><a href="#js">From an app</a><a href="#cli">From a terminal</a><a href="#uses">What to build</a><a href="#addr">Address</a><a href="#talk">Work with us</a></aside>
+<article>
+<h2 id="what">What you can read</h2>
+<p>KiloPerps is one verified contract on Elysium. These view functions cost nothing to call.</p>
+<table class="pf num">
+<tr><td><code>vaultAssets()</code></td><td>USDC the house vault holds, net of trader margin.</td></tr>
+<tr><td><code>sharePrice()</code></td><td>Value of one vault share, 18 decimals.</td></tr>
+<tr><td><code>room()</code></td><td>How much new exposure the vault accepts right now.</td></tr>
+<tr><td><code>positionCount()</code></td><td>Positions opened since launch.</td></tr>
+<tr><td><code>idsOf(address)</code></td><td>The position ids of a wallet.</td></tr>
+<tr><td><code>liqPrice(id)</code></td><td>Liquidation price of a position.</td></tr>
+<tr><td><code>pnlAt(id, price)</code></td><td>What a position is worth at a given price.</td></tr>
+</table>
+<h2 id="js">From an app</h2>
+<pre class="snip">import { createPublicClient, http, parseAbi } from "viem";
+
+const client = createPublicClient({
+  transport: http("https://rpc.elysium.kinetiq.xyz"),
+});
+
+const vault = await client.readContract({
+  address: "<span data-perps-txt></span>",
+  abi: parseAbi(["function vaultAssets() view returns (uint256)"]),
+  functionName: "vaultAssets",
+});</pre>
+<h2 id="cli">From a terminal</h2>
+<pre class="snip">cast call <span data-perps-txt></span> \
+  "sharePrice()(uint256)" \
+  --rpc-url https://rpc.elysium.kinetiq.xyz</pre>
+<h2 id="uses">What to build</h2>
+<ul>
+<li><b>Dashboards</b> that track the house: vault size, share price, open positions.</li>
+<li><b>Wallets and portfolio apps</b> that show a user's KILO positions and their liquidation prices.</li>
+<li><b>Alert bots</b> that warn a trader before liquidation.</li>
+</ul>
+<h2 id="addr">Address</h2>
+<table class="pf num"><tr><td>Chain</td><td>Elysium, id 99901</td></tr><tr><td>KiloPerps</td><td><a data-perps target="_blank" rel="noopener" style="color:#fff"></a></td></tr><tr><td>Source</td><td><a data-gh target="_blank" rel="noopener" style="color:#fff">GitHub ↗</a></td></tr></table>
+<h2 id="talk">Work with us</h2>
+<p>Building on Elysium and want the house in your app? Open an issue on <a data-gh target="_blank" rel="noopener" style="color:#fff">GitHub</a> with what you are building.</p>
+<script>(()=>{const b=window.BRAND;for(const a of document.querySelectorAll('a[data-perps]')){a.href=b.explorer+'/address/'+b.perps+'?tab=contract';a.textContent=b.perps.slice(0,6)+'…'+b.perps.slice(-4)+' ↗'}for(const a of document.querySelectorAll('[data-perps-txt]'))a.textContent=b.perps;for(const a of document.querySelectorAll('a[data-gh]'))a.href=b.github})();</script>
+</article></div></div>
+<footer data-site></footer>
+<script src="/app.js?v=29"></script><script src="/proof.js?v=29"></script><script src="/motion.js?v=29"></script></body></html>
