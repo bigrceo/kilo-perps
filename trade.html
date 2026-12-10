@@ -4,43 +4,47 @@
 <meta property="og:title" content="The HLP of Elysium."><meta property="og:description" content="Degens trade 1000x at the Hyperliquid price. The house keeps their losses and 70% of fees."><meta property="og:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://kilo-ely.qubit-web.workers.dev/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://kilo-ely.qubit-web.workers.dev/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050101">
 <link rel="icon" href="/icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=27"><script src="/brand.js?v=27"></script></head><body>
+<link rel="stylesheet" href="/style.css?v=29"><script src="/brand.js?v=29"></script></head><body>
 <header data-nav></header>
-<div class="scene" aria-hidden="true"><img src="/img/horizon.jpg" alt=""></div>
-<div class="wrap" style="padding-top:120px">
-<section id="trade" style="padding-top:20px">
-  <div class="shead blurin"><div><span class="label">The desk</span><h2>Pick a side. Pick your weight.</h2></div><p class="lead">The price on screen is the Hyperliquid mid. It is signed and checked by the contract when your order lands.</p></div>
-  <div class="desk blurin">
+<div class="apx" id="deskapp">
+  <aside class="apx-side">
+    <div class="apx-brand"><b>KILO</b><a href="/changelog">v0.1</a></div>
+    <h4>Markets</h4>
+    <div class="mk num" id="mk" role="group" aria-label="Market"></div>
+    <h4>House rules</h4>
+    <dl class="apx-kv num">
+      <div><dt id="l-vault">Max leverage</dt><dd id="s-vault">1000x</dd></div>
+      <div><dt id="l-vol">Fee on size</dt><dd id="s-vol">0.04%</dd></div>
+      <div><dt id="l-fees">Max profit on margin</dt><dd id="s-fees">10x</dd></div>
+      <div><dt id="l-open">Signed price validity</dt><dd id="s-open">6 s</dd></div>
+    </dl>
+    <h4>Contract</h4>
+    <dl class="apx-kv num"><div><dt>KiloPerps</dt><dd><a data-perps target="_blank" rel="noopener"></a></dd></div><div><dt>Source</dt><dd><a data-gh target="_blank" rel="noopener">GitHub ↗</a></dd></div></dl>
+  </aside>
+  <main class="apx-main" id="trade">
     <div class="chart">
-      <div class="mk num" id="mk" role="group" aria-label="Market"></div>
       <div class="px num"><b id="px"></b><span id="px-src">Hyperliquid mid</span></div>
       <canvas id="cv" aria-label="Price, last 60 minutes"></canvas>
     </div>
-    <div class="tick">
-      <div class="side2" role="group" aria-label="Direction"><button type="button" data-side="long" aria-pressed="true">Long</button><button type="button" data-side="short" aria-pressed="false">Short</button></div>
-      <div class="lev"><div><span>Leverage</span><b class="num"><span id="lv">500</span>x</b></div><input type="range" id="lev" min="1" max="1000" value="500" aria-label="Leverage"></div>
-      <label class="field"><input id="amt" class="num" inputmode="decimal" value="10" aria-label="Margin in USDC"><small id="bal">USDC margin</small></label>
-      <ul class="rows num">
-        <li><span>Position size</span><b id="q-size">–</b></li>
-        <li><span>Fee (0.04% of size)</span><b id="q-fee">–</b></li>
-        <li><span>Liquidation price</span><b id="q-liq">–</b></li>
-        <li><span>Max loss</span><b id="q-loss">–</b></li>
-        <li><span>Max profit (10x margin)</span><b id="q-max">–</b></li>
-      </ul>
-      <button class="btn long" id="go" style="width:100%">Connect wallet</button>
-      <p class="msg" id="msg" role="status"></p>
-    </div>
-  </div>
-  <div id="mine" hidden style="margin-top:44px"><span class="label">Your positions</span>
-  <table class="num" style="margin-top:12px"><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Liq.</th><th>PnL</th><th class="r"></th></tr></thead><tbody id="rows"></tbody></table></div>
-</section>
-<div class="stats num blurin">
-  <p>One contract on Elysium. The limits below are enforced on every trade.</p>
-  <div><b id="s-vault">1000x</b><span id="l-vault">Max leverage</span></div>
-  <div><b id="s-vol">0.04%</b><span id="l-vol">Fee on size</span></div>
-  <div><b id="s-fees">10x</b><span id="l-fees">Max profit on margin</span></div>
-  <div><b id="s-open">6 s</b><span id="l-open">Signed price validity</span></div>
+    <div id="mine" hidden><h4>Your positions</h4>
+    <table class="num"><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Liq.</th><th>PnL</th><th class="r"></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="apx-note">The price on screen is the Hyperliquid mid. It is signed, and checked by the contract when your order lands.</p>
+  </main>
+  <aside class="apx-act tick">
+    <div class="side2" role="group" aria-label="Direction"><button type="button" data-side="long" aria-pressed="true">Long</button><button type="button" data-side="short" aria-pressed="false">Short</button></div>
+    <div class="lev"><div><span>Leverage</span><b class="num"><span id="lv">500</span>x</b></div><input type="range" id="lev" min="1" max="1000" value="500" aria-label="Leverage"></div>
+    <label class="field"><input id="amt" class="num" inputmode="decimal" value="10" aria-label="Margin in USDC"><small id="bal">USDC margin</small></label>
+    <ul class="rows num">
+      <li><span>Position size</span><b id="q-size">–</b></li>
+      <li><span>Fee (0.04% of size)</span><b id="q-fee">–</b></li>
+      <li><span>Liquidation price</span><b id="q-liq">–</b></li>
+      <li><span>Max loss</span><b id="q-loss">–</b></li>
+      <li><span>Max profit (10x margin)</span><b id="q-max">–</b></li>
+    </ul>
+    <button class="btn long" id="go" style="width:100%">Connect wallet</button>
+    <p class="msg" id="msg" role="status"></p>
+  </aside>
 </div>
-</div>
+<script>(()=>{const b=window.BRAND;if(!b)return;for(const a of document.querySelectorAll('a[data-perps]')){a.href=b.explorer+'/address/'+b.perps+'?tab=contract';a.textContent=b.perps.slice(0,6)+'…'+b.perps.slice(-4)+' ↗'}for(const a of document.querySelectorAll('a[data-gh]'))a.href=b.github})();</script>
 <footer data-site></footer>
-<script src="/app.js?v=27"></script><script src="/motion.js?v=27"></script></body></html>
+<script src="/app.js?v=29"></script><script src="/motion.js?v=29"></script></body></html>

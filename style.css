@@ -184,3 +184,27 @@ table.pf td{vertical-align:top}table.pf code{font:inherit;color:var(--ink)}table
 .btn{border-radius:10px;box-shadow:none!important;transition:background .2s,border-color .2s}
 .btn:hover{transform:none!important;box-shadow:none!important;filter:brightness(1.08)}
 .btn.ghost:hover{background:rgba(255,255,255,.06)}
+
+/* ---- Trading desk as a three-column app. */
+.apx{display:grid;grid-template-columns:250px minmax(0,1fr) 380px;padding-top:68px;min-height:100vh;border-bottom:1px solid var(--line)}
+.apx-side,.apx-act{padding:22px;position:sticky;top:68px;align-self:start;height:calc(100vh - 68px);overflow-y:auto;scrollbar-width:thin}
+.apx-side{border-right:1px solid var(--line)}.apx-act{border-left:1px solid var(--line)!important;padding-left:22px!important}
+.apx-brand{display:flex;align-items:baseline;gap:8px}.apx-brand b{font-weight:600;font-size:17px;letter-spacing:-.02em}.apx-brand a{font-size:12px;color:var(--dim)}.apx-brand a:hover{color:#fff}
+.apx h4{font:500 12px Inter,sans-serif;color:var(--dim);margin:26px 0 8px;letter-spacing:0}
+.apx .mk{display:grid;gap:0;padding:0;border:0;overflow:visible}
+.apx .mk button{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);width:100%;color:var(--muted)}
+.apx .mk button::before{content:"";width:22px;height:22px;flex:none;background:center/contain no-repeat}
+.apx .mk button:nth-child(1)::before{background-image:url(/img/coins/btc.svg)}.apx .mk button:nth-child(2)::before{background-image:url(/img/coins/eth.svg)}
+.apx .mk button:nth-child(3)::before{background-image:url(/img/coins/hype.svg)}.apx .mk button:nth-child(4)::before{background-image:url(/img/coins/sol.svg)}
+.apx .mk button b{display:inline;margin-right:auto}.apx .mk button[aria-pressed=true]{color:#fff;border-bottom-color:var(--signal)}
+.apx-kv{margin:0;font-size:13px}.apx-kv div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.apx-kv dt{color:var(--dim);font-size:13px}.apx-kv dd{margin:0;font-weight:400;font-size:13px;color:#fff}.apx-kv a{color:#fff}.apx-kv a:hover{color:var(--signal)}
+.apx-main{padding:22px;min-width:0}
+.apx .chart{border:0;min-height:0}.apx .chart canvas{width:100%;height:calc(100vh - 300px);min-height:320px;display:block}
+.apx .px{padding:0 0 10px}.apx .px b{font-size:44px}
+.apx-note{color:var(--dim);font-size:13px;margin:14px 0 0;max-width:560px}
+.apx #mine{margin-top:26px}.apx #mine table{width:100%}
+@media(max-width:1180px){.apx{grid-template-columns:210px minmax(0,1fr) 330px}}
+@media(max-width:960px){.apx{display:block}.apx-side,.apx-act{position:static;height:auto;border:0!important;border-bottom:1px solid var(--line)!important}.apx .chart canvas{height:300px}.apx .mk{grid-template-columns:1fr 1fr;gap:0 16px}}
+.docs pre.snip{margin:14px 0 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:400 14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#f4dfd9;overflow-x:auto;white-space:pre;max-width:720px}.docs pre.snip span{color:var(--signal)}
+.docs article li b{color:#fff;font-weight:500}
