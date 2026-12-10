@@ -177,3 +177,10 @@ table.pf td{vertical-align:top}table.pf code{font:inherit;color:var(--ink)}table
 .navca b{color:#fff;font-weight:500;font-variant-numeric:tabular-nums}.navca i{font-style:normal;color:var(--signal);margin-left:4px}.navca:hover b{color:var(--signal)}
 @media(max-width:960px){.navca{margin-left:auto;font-size:13px}.navca i{display:none}}
 @media(max-width:960px){.navca+[data-social]{margin-left:14px!important}}
+
+/* ---- Minimal pass (same rules as Canary): no eyebrow labels, no scroll bar, flat buttons. */
+.label{display:none!important}
+.prog{display:none!important}
+.btn{border-radius:10px;box-shadow:none!important;transition:background .2s,border-color .2s}
+.btn:hover{transform:none!important;box-shadow:none!important;filter:brightness(1.08)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
